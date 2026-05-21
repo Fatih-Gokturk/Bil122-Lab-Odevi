@@ -1,0 +1,56 @@
+@model IEnumerable<Bil122_Lab_Odevi.Models.Film>
+
+
+<h1></h1>
+
+<p>
+    <a asp-action="Create">Oluştur</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FilmAdi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tur)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Yonetmen)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.YayinYili)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Puan)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.FilmAdi)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Tur)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Yonetmen)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.YayinYili)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Puan)
+            </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Düzenle</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detaylar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+                </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,49 @@
+@model Bil122_Lab_Odevi.Models.Film
+
+@{
+    ViewData["Title"] = "Sil";
+}
+
+<h1>Sil</h1>
+<h3>Bu filmi silmek istediğine emin misin?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Film Adı
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.FilmAdi)
+        </dd>
+        <dt class="col-sm-2">
+            Tür
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Tur)
+        </dd>
+        <dt class="col-sm-2">
+            Yönetmen
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Yonetmen)
+        </dd>
+        <dt class="col-sm-2">
+            Yayın Yılı
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.YayinYili)
+        </dd>
+        <dt class="col-sm-2">
+            Puan
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Puan)
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Sil" class="btn btn-danger" /> |
+        <a asp-action="Index">Listeye Dön</a>
+    </form>
+</div>
